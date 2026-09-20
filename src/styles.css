@@ -176,7 +176,7 @@
 .impact-card strong { font-size: clamp(2rem, 3vw, 3.5rem); font-weight: 500; line-height: 1; color: var(--background); }
 .impact-card > span { margin-top: 0.75rem; }
 .impact-card p { margin-top: auto; max-width: 15rem; padding-top: 2rem; font-family: var(--font-mono); font-size: 0.65rem; line-height: 1.5; color: color-mix(in oklab, var(--background) 55%, transparent); text-transform: uppercase; }
-.experience-item { background: var(--background); }
+.experience-item { border-top: 1px solid var(--border); background: var(--background); }
 .experience-item summary { display: flex; min-height: 8rem; cursor: pointer; list-style: none; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
 .experience-item summary::-webkit-details-marker { display: none; }
 .experience-item summary strong { display: block; max-width: 28rem; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
