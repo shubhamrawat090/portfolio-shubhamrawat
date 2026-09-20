@@ -5,4 +5,4 @@
 - [x] Redact the phone number from the downloadable resume and preview.
 - [x] Add Java, C++, Spring Boot, Docker, Jenkins, Playwright, and Selenium to skills.
 - [x] Add direct LeetCode profile access in the profile and contact areas.
-- [ ] Verify privacy, links, download, responsive layout, and build health.
+- [x] Verify privacy, links, download, responsive layout, and build health.
