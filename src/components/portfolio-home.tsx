@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
-import resumeAsset from "@/assets/shubham-profile.pdf.asset.json";
+import resumeAsset from "@/assets/shubham-resume-2026.pdf.asset.json";
 
 const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.4 } };
 
@@ -61,7 +61,7 @@ function Experience() {
 }
 
 function RecruiterCta() {
-  return <div className="mt-20 flex flex-col gap-6 border-y border-border py-8 md:flex-row md:items-center md:justify-between"><div><span className="font-mono text-xs uppercase text-primary">Available for opportunities</span><p className="mt-2 text-2xl font-medium">Want the complete profile or a direct conversation?</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href={resumeAsset.url} download="Shubham_Rawat_Profile.pdf"><Download /> Download resume</a></Button><Button asChild><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div></div>;
+  return <div className="mt-20 flex flex-col gap-6 border-y border-border py-8 md:flex-row md:items-center md:justify-between"><div><span className="font-mono text-xs uppercase text-primary">Available for opportunities</span><p className="mt-2 text-2xl font-medium">Want the complete resume or a direct conversation?</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href={resumeAsset.url} download="Shubham_Rawat_Resume_2026.pdf"><Download /> Download resume</a></Button><Button asChild><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div></div>;
 }
 
 function Projects() {
@@ -80,7 +80,7 @@ function About() {
 }
 
 function Credentials() {
-  return <section className="section-pad"><div className="content-wrap"><div className="grid gap-16 lg:grid-cols-2"><div><SectionLabel number="06">Education</SectionLabel>{portfolio.education.map((item, index) => <div key={`${item.school}-${item.period}`} className="border-t border-border py-5 first:border-t-0 first:pt-0"><h3 className={index === 0 ? "text-2xl font-medium" : "text-lg font-medium"}>{item.school}</h3><p className="mt-2 text-muted-foreground">{item.degree}</p><p className="mt-2 font-mono text-xs">{item.period}</p></div>)}</div><div><SectionLabel number="07">Certification</SectionLabel><h3 className="text-2xl font-medium">{portfolio.certification.name}</h3><div className="mt-14 border-t border-border pt-8"><span className="font-mono text-xs text-primary">GITHUB</span><GitHubStats /></div></div></div></div></section>;
+  return <section className="section-pad"><div className="content-wrap"><div className="grid gap-16 lg:grid-cols-2"><div><SectionLabel number="06">Education</SectionLabel>{portfolio.education.map((item, index) => <div key={`${item.school}-${item.period}`} className="border-t border-border py-5 first:border-t-0 first:pt-0"><h3 className={index === 0 ? "text-2xl font-medium" : "text-lg font-medium"}>{item.school}</h3><p className="mt-2 text-muted-foreground">{item.degree}</p><p className="mt-2 font-mono text-xs">{item.period}</p></div>)}</div><div><SectionLabel number="07">Certification & Profiles</SectionLabel><h3 className="text-2xl font-medium">{portfolio.certification.name}</h3><div className="mt-14 border-t border-border pt-8"><span className="font-mono text-xs text-primary">GITHUB</span><GitHubStats /></div><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" className="mt-8 flex items-end justify-between gap-5 border-t border-border pt-8" data-cursor="open"><div><span className="font-mono text-xs text-primary">LEETCODE</span><p className="mt-5 text-3xl font-medium">View coding profile</p><p className="mt-2 text-muted-foreground">leetcode.com/u/6rud9e</p></div><ArrowUpRight /></a></div></div></div></section>;
 }
 
 function GitHubStats() {
@@ -90,7 +90,7 @@ function GitHubStats() {
 }
 
 function Contact() {
-  return <section id="contact" className="section-pad border-t border-border"><div className="content-wrap"><SectionLabel number="08">Contact</SectionLabel><motion.div {...reveal}><span className="font-mono text-xs uppercase text-primary">{portfolio.personal.availability}</span><h2 className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.94]">Let’s solve something <span className="text-muted-foreground">worth scaling.</span></h2><div className="mt-10 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4"><a href={`mailto:${portfolio.personal.email}`} className="contact-link"><Mail /><span>Email</span><strong>{portfolio.personal.email}</strong></a><a href={`tel:${portfolio.personal.phone}`} className="contact-link"><Phone /><span>Phone</span><strong>{portfolio.personal.phoneDisplay}</strong></a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><Linkedin /><span>LinkedIn</span><strong>shubhamrawat090</strong></a><Link to="/resume" className="contact-link"><Download /><span>Resume</span><strong>View or download</strong></Link></div></motion.div></div></section>;
+  return <section id="contact" className="section-pad border-t border-border"><div className="content-wrap"><SectionLabel number="08">Contact</SectionLabel><motion.div {...reveal}><span className="font-mono text-xs uppercase text-primary">{portfolio.personal.availability}</span><h2 className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.94]">Let’s solve something <span className="text-muted-foreground">worth scaling.</span></h2><div className="mt-10 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4"><a href={`mailto:${portfolio.personal.email}`} className="contact-link"><Mail /><span>Email</span><strong>{portfolio.personal.email}</strong></a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><Code2 /><span>LeetCode</span><strong>6rud9e</strong></a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><Linkedin /><span>LinkedIn</span><strong>shubhamrawat090</strong></a><Link to="/resume" className="contact-link"><Download /><span>Resume</span><strong>View or download</strong></Link></div></motion.div></div></section>;
 }
 
 function Footer() {
