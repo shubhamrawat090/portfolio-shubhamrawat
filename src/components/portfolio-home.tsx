@@ -107,9 +107,11 @@ function AdditionalProject({ project }: { project: (typeof portfolio.projects)[n
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function projectRecency(project: (typeof portfolio.projects)[number]) {
   const match = /([A-Za-z]{3,})\s+(\d{4})/.exec(project.date);
-  if (!match?.[1] || !match[2]) return -1;
-  const monthIndex = MONTHS.findIndex((month) => match[1].startsWith(month));
-  return monthIndex < 0 ? -1 : Number(match[2]) * 12 + monthIndex;
+  const month = match?.[1];
+  const year = match?.[2];
+  if (!month || !year) return -1;
+  const monthIndex = MONTHS.findIndex((entry) => month.startsWith(entry));
+  return monthIndex < 0 ? -1 : Number(year) * 12 + monthIndex;
 }
 function byNewestFirst(a: (typeof portfolio.projects)[number], b: (typeof portfolio.projects)[number]) {
   return projectRecency(b) - projectRecency(a);
