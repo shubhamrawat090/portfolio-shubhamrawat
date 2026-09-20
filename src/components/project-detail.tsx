@@ -1,0 +1,9 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ProjectVisual } from "@/components/portfolio-home";
+import type { Project } from "@/data/portfolio";
+
+export function ProjectDetail({ project }: { project: Project }) {
+  return <main className="px-5 pb-24 pt-28 md:px-10"><div className="content-wrap"><Link to="/" hash="projects" className="inline-flex items-center gap-2 font-mono text-xs uppercase text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Back to portfolio</Link><div className="mt-14 grid gap-12 lg:grid-cols-[1.05fr_0.95fr]"><div><span className="font-mono text-xs text-primary">SELECTED WORK / {project.period}</span><h1 className="mt-6 text-5xl font-medium leading-[0.95] md:text-7xl">{project.name}</h1><p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">{project.description}</p><div className="mt-10 flex flex-wrap gap-3"><Button asChild size="lg"><a href={project.live} target="_blank" rel="noreferrer">Open live project <ArrowUpRight /></a></Button><Button asChild size="lg" variant="outline"><a href={project.github} target="_blank" rel="noreferrer"><Github /> Source code</a></Button></div></div><ProjectVisual /></div><div className="mt-24 grid gap-12 border-t border-border pt-12 lg:grid-cols-[0.4fr_0.6fr]"><div><span className="font-mono text-xs text-muted-foreground">THE APPROACH</span><h2 className="mt-4 text-3xl font-medium">Making invisible systems understandable.</h2></div><div><p className="text-2xl leading-relaxed">{project.solution}</p><div className="mt-10 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="border border-border px-3 py-2 font-mono text-xs">{tech}</span>)}</div></div></div></div></main>;
+}
