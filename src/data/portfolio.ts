@@ -5,7 +5,7 @@ export const portfolio = {
     title: "Full Stack Developer / Software Engineer",
     experience: "3+ years of experience",
     location: "Greater Delhi Area",
-    email: "shubham.shubham.rawat090@gmail.com",
+    email: "shubhamrawat.ofc@gmail.com",
     availability: "Currently open to opportunities",
     statement:
       "I build backend-heavy and full-stack systems for real-world scale—LLM-powered data extraction, async processing, performance optimization, and scalable web applications.",
@@ -14,7 +14,7 @@ export const portfolio = {
     github: "https://github.com/shubhamrawat090",
     linkedin: "https://www.linkedin.com/in/shubhamrawat090",
     leetcode: "https://leetcode.com/u/6rud9e/",
-    twitter: "https://twitter.com/6rud9e",
+    twitter: "https://x.com/6rud9e",
     website: "https://shubhamrawat.com",
   },
   core: ["React", "Next.js", "TypeScript", "Node.js", "AWS", "LLM systems"],
