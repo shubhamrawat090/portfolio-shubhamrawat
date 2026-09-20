@@ -68,9 +68,58 @@ function RecruiterCta() {
   return <div className="mt-20 flex flex-col gap-6 border-y border-border py-8 md:flex-row md:items-center md:justify-between"><div><span className="font-mono text-xs uppercase text-primary">Available for opportunities</span><p className="mt-2 text-2xl font-medium">Want the complete resume or a direct conversation?</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href={resumeAsset.url} download="Shubham_Rawat_Resume_2026.pdf"><Download /> Download resume</a></Button><Button asChild><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div></div>;
 }
 
+function ProjectLinks({ project, size }: { project: (typeof portfolio.projects)[number]; size?: "sm" }) {
+  const links = project.links as { github?: string; live?: string; linkedin?: string };
+  return <div className={`flex flex-wrap gap-2 ${size === "sm" ? "mt-5" : "mt-7"}`}>
+    <Button asChild size={size === "sm" ? "sm" : "default"}><Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View details for ${project.name}`}>View details <ArrowRight /></Link></Button>
+    {links.github && <Button asChild size={size === "sm" ? "sm" : "default"} variant="outline"><a href={links.github} target="_blank" rel="noreferrer" data-cursor="open" aria-label={`${project.name} source code on GitHub`}><Github /> GitHub</a></Button>}
+    {links.live && <Button asChild size={size === "sm" ? "sm" : "default"} variant="ghost"><a href={links.live} target="_blank" rel="noreferrer" data-cursor="open" aria-label={`${project.name} live demo`}>Live demo <ArrowUpRight /></a></Button>}
+  </div>;
+}
+
+function FeaturedProject({ project, index }: { project: (typeof portfolio.projects)[number]; index: number }) {
+  const flip = index % 2 === 1;
+  return <motion.article {...reveal} className="grid items-center gap-8 border-t border-border pt-10 lg:grid-cols-[0.95fr_1.05fr]">
+    <Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View details for ${project.name}`} className={flip ? "lg:order-2" : ""}><ProjectVisual kind={project.visual} /></Link>
+    <div className={flip ? "lg:order-1" : ""}>
+      <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase text-muted-foreground"><span className="text-primary">0{index + 1}</span><span>{project.date}</span></div>
+      <h3 className="mt-3 text-3xl font-medium leading-tight md:text-5xl">{project.name}</h3>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">{project.description}</p>
+      <p className="mt-4 border-l-2 border-primary pl-4 text-sm leading-relaxed">{project.engineeringDetail}</p>
+      <div className="mt-5 flex flex-wrap gap-2">{project.technologies.slice(0, 6).map((tech) => <span key={tech} className="border border-border px-2.5 py-1 font-mono text-[10px] uppercase text-muted-foreground">{tech}</span>)}</div>
+      <ProjectLinks project={project} />
+    </div>
+  </motion.article>;
+}
+
+function AdditionalProject({ project }: { project: (typeof portfolio.projects)[number] }) {
+  return <article className="border border-border bg-background/60 p-6 transition-colors duration-200 hover:border-primary/60">
+    <div className="flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase text-muted-foreground"><span>{project.date}</span></div>
+    <h4 className="mt-2 text-xl font-medium">{project.name}</h4>
+    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+    <p className="mt-3 text-xs leading-relaxed text-foreground/80">{project.engineeringDetail}</p>
+    <div className="mt-4 flex flex-wrap gap-2">{project.technologies.slice(0, 4).map((tech) => <span key={tech} className="border border-border px-2 py-0.5 font-mono text-[9px] uppercase text-muted-foreground">{tech}</span>)}</div>
+    <ProjectLinks project={project} size="sm" />
+  </article>;
+}
+
 function Projects() {
-  const project = portfolio.projects[0];
-  return <section id="projects" className="section-pad bg-secondary/35"><div className="content-wrap"><SectionLabel number="03">Selected project</SectionLabel><motion.article {...reveal} className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center"><Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View ${project.name} details`}><ProjectVisual /></Link><div><span className="font-mono text-xs text-primary">{project.period}</span><h2 className="mt-4 text-4xl font-medium leading-tight md:text-6xl">{project.name}</h2><p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{project.description}</p><p className="mt-5 border-l-2 border-primary pl-4 text-sm leading-relaxed">{project.engineeringDetail}</p><div className="mt-6 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="border border-border px-2.5 py-1 font-mono text-[10px] uppercase text-muted-foreground">{tech}</span>)}</div><div className="mt-8 flex flex-wrap gap-3"><Button asChild><Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view">View project <ArrowRight /></Link></Button><Button asChild variant="outline"><a href={project.github} target="_blank" rel="noreferrer" data-cursor="open"><Github /> GitHub</a></Button></div></div></motion.article></div></section>;
+  const featured = portfolio.projects.filter((item) => item.featured);
+  const additional = portfolio.projects.filter((item) => !item.featured);
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? additional : additional.slice(0, 4);
+  return <section id="projects" className="section-pad bg-secondary/35"><div className="content-wrap">
+    <SectionLabel number="03">Projects</SectionLabel>
+    <p className="mb-12 max-w-2xl text-lg text-muted-foreground">Selected projects exploring AI, full-stack systems, developer tools, and interactive problem solving.</p>
+    <div className="space-y-14">{featured.map((project, index) => <FeaturedProject key={project.slug} project={project} index={index} />)}</div>
+    <h3 className="mb-6 mt-20 font-mono text-[11px] uppercase text-muted-foreground">Additional projects</h3>
+    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{visible.map((project) => <AdditionalProject key={project.slug} project={project} />)}</div>
+    {additional.length > 4 && <div className="mt-8"><Button variant="outline" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll}>{showAll ? "Show fewer projects" : `View all projects (${additional.length})`}</Button></div>}
+    <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
+      <p className="text-xl font-medium">Want to see more?</p>
+      <Button asChild variant="outline"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open"><Github /> View GitHub</a></Button>
+    </div>
+  </div></section>;
 }
 
 function Skills() {
