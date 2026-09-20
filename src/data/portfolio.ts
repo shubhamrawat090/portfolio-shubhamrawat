@@ -191,7 +191,7 @@ export const portfolio = {
     },
   ],
   education: [
-    { school: "JIMS Engineering Management and Technical Campus", degree: "Bachelor of Technology — Computer Science", period: "2018 — 2022" },
+    { school: "JIMS Engineering Management and Technical Campus", degree: "Bachelor of Technology — Computer Science", period: "2018 — 2022", gpa: "CGPA 9.20 / 10" },
     { school: "Bal Bharati Public School, Noida", degree: "PCM with Computer Science", period: "April 2015 — April 2017" },
     { school: "Bal Bharati Public School, Noida", degree: "High School", period: "April 2014 — April 2015" },
   ],
