@@ -58,7 +58,7 @@ function Impact() {
 }
 
 function ExperienceItem({ item, index, defaultOpen }: { item: (typeof portfolio.experience)[number]["work"][number]; index: number; defaultOpen: boolean }) {
-  return <details className="experience-item group" open={defaultOpen}><summary><span className="font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.impact}</strong><small>{item.title}</small></span><span aria-hidden="true" className="ml-auto text-xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary><div className="experience-detail"><p>{item.detail}</p><div>{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div></details>;
+  return <details className="experience-item group" open={defaultOpen}><summary><span className="font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.impact}</strong><small>{item.title}</small></span><span aria-hidden="true" className="ml-auto">+</span></summary><div className="experience-detail"><p>{item.detail}</p><div>{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div></details>;
 }
 
 function Experience() {
