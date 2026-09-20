@@ -5,9 +5,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Shubham Rawat — Full-stack Developer" },
-      { name: "description", content: "Portfolio of Shubham Rawat, a full-stack developer building scalable systems and thoughtful product interfaces." },
+      { name: "description", content: "Shubham Rawat is a full stack developer with 3+ years of experience building LLM-powered extraction, async processing, and scalable web systems." },
       { property: "og:title", content: "Shubham Rawat — Full-stack Developer" },
-      { property: "og:description", content: "Scalable systems, thoughtful interfaces, and measurable product outcomes." },
+      { property: "og:description", content: "LLM systems, async processing, AWS infrastructure, and measurable performance outcomes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

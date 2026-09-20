@@ -5,9 +5,9 @@ export const Route = createFileRoute("/resume")({
   head: () => ({
     meta: [
       { title: "Resume — Shubham Rawat" },
-      { name: "description", content: "View and download Shubham Rawat's full-stack developer resume." },
+      { name: "description", content: "View and download Shubham Rawat's full stack developer profile and resume." },
       { property: "og:title", content: "Resume — Shubham Rawat" },
-      { property: "og:description", content: "Experience, projects, skills, education, and achievements." },
+      { property: "og:description", content: "Experience, engineering impact, technologies, education, and contact details." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

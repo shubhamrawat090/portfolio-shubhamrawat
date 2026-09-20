@@ -1,14 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
+import resumeAsset from "@/assets/shubham-profile.pdf.asset.json";
 
-const reveal = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-80px" }, transition: { duration: 0.65 } };
+const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.4 } };
 
 function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
-  return <div className="mb-10 flex items-center gap-4 font-mono text-[11px] uppercase text-muted-foreground"><span className="text-primary">{number}</span><span>{children}</span><span className="h-px flex-1 bg-border" /></div>;
+  return <div className="mb-9 flex items-center gap-4 font-mono text-[11px] uppercase text-muted-foreground"><span className="text-primary">{number}</span><span>{children}</span><span className="h-px flex-1 bg-border" /></div>;
 }
 
 function Loader() {
@@ -20,83 +21,85 @@ function Loader() {
     setShow(true);
     const started = performance.now();
     const tick = () => {
-      const next = Math.min(100, Math.round(((performance.now() - started) / 1050) * 100));
+      const next = Math.min(100, Math.round(((performance.now() - started) / 450) * 100));
       setCount(next);
       if (next < 100) requestAnimationFrame(tick);
-      else window.setTimeout(() => { sessionStorage.setItem("portfolio-seen", "1"); setShow(false); }, 280);
+      else window.setTimeout(() => { sessionStorage.setItem("portfolio-seen", "1"); setShow(false); }, 100);
     };
     requestAnimationFrame(tick);
   }, [reduce]);
-  return <motion.div className="fixed inset-0 z-[100] grid place-items-center bg-foreground text-background" initial={false} animate={{ y: show ? 0 : "-100%" }} transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }} aria-hidden={!show}><div className="w-[min(82vw,460px)]"><div className="mb-4 flex justify-between font-mono text-xs"><span>INITIALIZING</span><span>{String(count).padStart(3, "0")}%</span></div><div className="h-px bg-background/25"><div className="h-full bg-primary transition-[width]" style={{ width: `${count}%` }} /></div></div></motion.div>;
+  return <motion.div className="fixed inset-0 z-[100] grid place-items-center bg-foreground text-background" initial={false} animate={{ y: show ? 0 : "-100%" }} transition={{ duration: 0.3 }} aria-hidden={!show}><div className="w-[min(82vw,420px)]"><div className="mb-4 flex justify-between font-mono text-xs"><span>SHUBHAM RAWAT</span><span>{String(count).padStart(3, "0")}%</span></div><div className="h-px bg-background/25"><div className="h-full bg-primary" style={{ width: `${count}%` }} /></div></div></motion.div>;
 }
 
 function Hero() {
-  return (
-    <section id="home" className="relative flex min-h-[min(900px,100svh)] flex-col justify-end overflow-hidden px-5 pb-12 pt-28 md:px-10 md:pb-16">
-      <div aria-hidden="true" className="hero-grid absolute inset-0 opacity-50" />
-      <div className="relative mx-auto w-full max-w-[1440px]">
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mb-8 flex items-center gap-3 font-mono text-[11px] uppercase text-muted-foreground"><span className="size-2 animate-pulse rounded-full bg-primary" />Product-minded engineer</motion.div>
-        <div className="overflow-hidden"><motion.h1 initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }} className="max-w-6xl text-[clamp(3.3rem,9.6vw,9rem)] font-semibold leading-[0.86]">Shubham<br /><span className="text-muted-foreground">Rawat.</span></motion.h1></div>
-        <div className="mt-10 grid gap-8 border-t border-border pt-6 md:grid-cols-[1fr_1.25fr] md:items-end">
-          <div className="font-mono text-xs uppercase text-muted-foreground"><span className="text-foreground">Full-stack developer</span><br />React · Angular · Node.js</div>
-          <div>
-            <p className="max-w-2xl text-xl leading-relaxed md:text-2xl">{portfolio.personal.statement}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg"><a href="#projects" data-cursor="link">View projects <ArrowDown /></a></Button>
-              <Button asChild size="lg" variant="outline"><Link to="/resume" data-cursor="link">View resume <ArrowUpRight /></Link></Button>
-            </div>
-          </div>
-        </div>
+  return <section id="home" className="relative overflow-hidden px-5 pb-12 pt-24 md:px-10 md:pb-16 md:pt-32">
+    <div aria-hidden="true" className="hero-grid absolute inset-0 opacity-40" />
+    <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+      <div>
+        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase text-muted-foreground md:mb-6 md:text-[11px]"><span className="inline-flex items-center gap-2 text-foreground"><span className="size-2 rounded-full bg-primary" />{portfolio.personal.availability}</span><span>{portfolio.personal.location}</span></div>
+        <h1 className="text-[clamp(3.1rem,8vw,7.5rem)] font-semibold leading-[0.88]">Shubham<br /><span className="text-muted-foreground">Rawat.</span></h1>
+        <p className="mt-5 text-xl font-medium md:mt-7 md:text-2xl">{portfolio.personal.title}</p>
+        <p className="mt-2 font-mono text-sm text-primary">{portfolio.personal.experience}</p>
       </div>
-    </section>
-  );
+      <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <p className="max-w-xl text-base leading-relaxed md:text-xl">{portfolio.personal.statement}</p>
+        <div className="mt-4 flex flex-wrap gap-2 md:mt-6">{portfolio.focus.map((item) => <span key={item} className="border border-border bg-background/70 px-2 py-1 font-mono text-[9px] uppercase text-muted-foreground md:px-2.5 md:py-1.5 md:text-[10px]">{item}</span>)}</div>
+        <div className="mt-5 flex flex-wrap gap-3 md:mt-7"><Button asChild><Link to="/resume" data-cursor="link">View resume <ArrowUpRight /></Link></Button><Button asChild variant="outline"><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground md:mt-6"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open">GitHub ↗</a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" data-cursor="open">LinkedIn ↗</a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" data-cursor="open">LeetCode ↗</a></div>
+      </div>
+    </div>
+    <div className="relative mx-auto mt-12 grid max-w-[1440px] grid-cols-2 border border-border bg-background/70 backdrop-blur-sm md:grid-cols-4">{portfolio.core.slice(0, 4).map((item, index) => <div key={item} className="border-border p-4 font-mono text-xs uppercase even:border-l md:border-l md:first:border-l-0"><span className="mr-3 text-primary">0{index + 1}</span>{item}</div>)}</div>
+  </section>;
 }
 
-function About() {
-  return <section id="about" className="section-pad"><div className="content-wrap"><SectionLabel number="01">About</SectionLabel><motion.div {...reveal} className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr]"><p className="font-mono text-xs uppercase text-muted-foreground">Building products<br />through systems thinking</p><div><h2 className="text-balance text-4xl font-medium leading-tight md:text-6xl">I turn operational complexity into <span className="text-muted-foreground">clear, scalable products.</span></h2><div className="mt-10 grid gap-6 text-muted-foreground sm:grid-cols-2"><p>My work spans interface engineering, asynchronous processing, content infrastructure, and regional delivery systems.</p><p>I focus on measurable outcomes: faster processing, lower response times, reliable workflows, and maintainable foundations.</p></div></div></motion.div></div></section>;
-}
-
-function Skills() {
-  const skills = useMemo(() => ["TypeScript", "React", "Angular", "Node.js", "Next.js", "AWS SQS", "AWS S3", "WebSockets", "Firecrawl", "Docker", "MongoDB", "Tailwind CSS"], []);
-  const [active, setActive] = useState<string>(skills[0] ?? "TypeScript");
-  const onKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key)) return;
-    event.preventDefault();
-    const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" ? 3 : -3;
-    const next = (index + delta + skills.length) % skills.length;
-    setActive(skills[next] ?? "TypeScript");
-    document.getElementById(`skill-${next}`)?.focus();
-  };
-  return <section id="skills" className="section-pad bg-secondary/35"><div className="content-wrap"><SectionLabel number="02">Technical repertoire</SectionLabel><div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-center"><motion.div {...reveal} role="grid" aria-label="Interactive skills" className="grid grid-cols-2 gap-2 sm:grid-cols-3">{skills.map((skill, index) => <button id={`skill-${index}`} role="gridcell" key={skill} onMouseEnter={() => setActive(skill)} onFocus={() => setActive(skill)} onClick={() => setActive(skill)} onKeyDown={(event) => onKeyDown(event, index)} data-cursor="link" className={`skill-key ${active === skill ? "skill-key-active" : ""}`}><span className="font-mono text-[10px] text-muted-foreground">{String(index + 1).padStart(2, "0")}</span><span>{skill}</span></button>)}</motion.div><motion.div {...reveal} className="min-h-56 border-l border-border pl-7"><span className="font-mono text-xs text-primary">SELECTED SKILL</span><h3 className="mt-8 text-4xl font-medium">{active}</h3><p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{portfolio.skillContext[active]}</p></motion.div></div><div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-7">{Object.values(portfolio.skills).flat().map((skill) => <span key={skill} className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground" data-cursor="link">{skill}</span>)}</div></div></section>;
+function Impact() {
+  return <section id="impact" className="section-pad bg-foreground text-background"><div className="content-wrap"><SectionLabel number="01">Selected engineering impact</SectionLabel><div className="grid gap-px bg-background/20 sm:grid-cols-2 xl:grid-cols-4">{portfolio.impact.map((metric) => <motion.article {...reveal} key={metric.value} className="impact-card"><strong>{metric.value}</strong><span className="text-sm text-background/80">{metric.label}</span><p>{metric.context}</p></motion.article>)}</div></div></section>;
 }
 
 function Experience() {
-  return <section id="experience" className="section-pad"><div className="content-wrap"><SectionLabel number="03">Experience</SectionLabel><div>{portfolio.experience.map((job, index) => <motion.article key={job.company} {...reveal} className="grid gap-6 border-t border-border py-10 lg:grid-cols-[0.35fr_0.65fr_1fr]"><div className="font-mono text-xs text-muted-foreground">0{index + 1}<br />{job.period}</div><div><h3 className="text-3xl font-medium">{job.company}</h3><p className="mt-2 text-primary">{job.role}</p></div><div><p className="mb-7 text-xl leading-relaxed">{job.summary}</p><ul className="space-y-4 text-sm leading-relaxed text-muted-foreground">{job.highlights.map((item) => <li key={item} className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 bg-primary" />{item}</li>)}</ul><div className="mt-7 flex flex-wrap gap-2">{job.technologies.map((tech) => <span key={tech} className="border border-border px-2.5 py-1 font-mono text-[10px] uppercase text-muted-foreground">{tech}</span>)}</div></div></motion.article>)}</div></div></section>;
+  return <section id="experience" className="section-pad"><div className="content-wrap"><SectionLabel number="02">Experience / What I built</SectionLabel><div className="space-y-20">{portfolio.experience.map((job, jobIndex) => <motion.article {...reveal} key={job.company} className={jobIndex === 2 ? "opacity-90" : ""}><header className="grid gap-4 border-t border-border py-7 md:grid-cols-[0.8fr_1fr_1.1fr]"><div><span className="font-mono text-[11px] text-primary">0{jobIndex + 1}</span><h2 className="mt-2 text-3xl font-medium">{job.company}</h2></div><div><p className="text-lg font-medium">{job.role}</p><p className="mt-1 font-mono text-xs text-muted-foreground">{job.period}</p></div><div><p className="text-muted-foreground">{job.summary}</p><p className="mt-3 flex items-center gap-2 font-mono text-xs text-muted-foreground"><MapPin className="size-3.5" />{job.location}</p></div></header><div className="grid gap-px bg-border lg:grid-cols-2">{job.work.map((item, index) => <details key={item.title} className="experience-item group" open={jobIndex === 0 && index < 2}><summary><span className="font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.impact}</strong><small>{item.title}</small></span><span aria-hidden="true" className="ml-auto text-xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary><div className="experience-detail"><p>{item.detail}</p><div>{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div></details>)}</div></motion.article>)}</div><RecruiterCta /></div></section>;
 }
 
-function ProjectVisual() {
-  return <div className="project-visual relative aspect-[16/10] overflow-hidden border border-border bg-secondary/60"><div className="absolute left-[8%] top-[14%] w-[84%] border border-border bg-background p-3 shadow-2xl"><div className="mb-4 flex gap-1.5"><i /><i /><i /></div><div className="grid grid-cols-[0.45fr_1fr] gap-3"><div className="space-y-2"><b className="block h-2 w-3/4 bg-muted-foreground/30"/><b className="block h-2 w-1/2 bg-muted-foreground/20"/><b className="block h-20 bg-primary/15"/></div><div className="flex items-end gap-1 border-l border-border p-3">{[38,70,48,90,58,82,44,68].map((height, index) => <span key={index} className="flex-1 bg-primary/70" style={{ height: `${height}%` }} />)}</div></div><div className="mt-3 flex items-center justify-between border-t border-border pt-3 font-mono text-[8px] text-muted-foreground"><span>TOKEN BUCKET</span><span>LRU / O(1)</span></div></div></div>;
+function RecruiterCta() {
+  return <div className="mt-20 flex flex-col gap-6 border-y border-border py-8 md:flex-row md:items-center md:justify-between"><div><span className="font-mono text-xs uppercase text-primary">Available for opportunities</span><p className="mt-2 text-2xl font-medium">Want the complete profile or a direct conversation?</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href={resumeAsset.url} download="Shubham_Rawat_Profile.pdf"><Download /> Download resume</a></Button><Button asChild><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div></div>;
 }
 
 function Projects() {
   const project = portfolio.projects[0];
-  return <section id="projects" className="section-pad bg-foreground text-background"><div className="content-wrap"><SectionLabel number="04">Selected project</SectionLabel><motion.div {...reveal}><Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" className="group grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"><ProjectVisual /><div><div className="font-mono text-xs text-primary">JAN—MAR / 2026</div><h2 className="mt-5 text-4xl font-medium leading-tight md:text-6xl">{project.name}</h2><p className="mt-6 max-w-xl text-lg leading-relaxed text-background/60">{project.description}</p><div className="mt-8 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="border border-background/20 px-3 py-1.5 font-mono text-[10px] uppercase">{tech}</span>)}</div><div className="mt-10 inline-flex items-center gap-3 border-b border-primary pb-2 text-sm uppercase">Explore project <ArrowRight className="transition-transform group-hover:translate-x-2" /></div></div></Link></motion.div></div></section>;
+  return <section id="projects" className="section-pad bg-secondary/35"><div className="content-wrap"><SectionLabel number="03">Selected project</SectionLabel><motion.article {...reveal} className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center"><Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View ${project.name} details`}><ProjectVisual /></Link><div><span className="font-mono text-xs text-primary">{project.period}</span><h2 className="mt-4 text-4xl font-medium leading-tight md:text-6xl">{project.name}</h2><p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{project.description}</p><p className="mt-5 border-l-2 border-primary pl-4 text-sm leading-relaxed">{project.engineeringDetail}</p><div className="mt-6 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="border border-border px-2.5 py-1 font-mono text-[10px] uppercase text-muted-foreground">{tech}</span>)}</div><div className="mt-8 flex flex-wrap gap-3"><Button asChild><Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view">View project <ArrowRight /></Link></Button><Button asChild variant="outline"><a href={project.github} target="_blank" rel="noreferrer" data-cursor="open"><Github /> GitHub</a></Button></div></div></motion.article></div></section>;
+}
+
+function Skills() {
+  const skills = useMemo(() => portfolio.skillGroups.flatMap((group) => group.skills), []);
+  const [active, setActive] = useState<string>(skills[0] ?? "React");
+  return <section id="skills" className="section-pad"><div className="content-wrap"><SectionLabel number="04">Technical repertoire</SectionLabel><div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr]"><div className="space-y-8">{portfolio.skillGroups.map((group) => <div key={group.name}><h3 className="mb-3 font-mono text-[11px] uppercase text-muted-foreground">{group.name}</h3><div className="flex flex-wrap gap-2">{group.skills.map((skill) => <Button key={skill} variant={active === skill ? "default" : "outline"} onMouseEnter={() => setActive(skill)} onFocus={() => setActive(skill)} onClick={() => setActive(skill)} className="skill-key" aria-pressed={active === skill}>{skill}</Button>)}</div></div>)}</div><motion.aside {...reveal} className="border-l border-border pl-7 lg:sticky lg:top-28 lg:self-start"><span className="font-mono text-xs text-primary">SELECTED SKILL</span><h3 className="mt-7 text-4xl font-medium">{active}</h3><p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{portfolio.skillContext[active]}</p></motion.aside></div></div></section>;
+}
+
+function About() {
+  return <section id="about" className="section-pad bg-foreground text-background"><div className="content-wrap"><SectionLabel number="05">About</SectionLabel><motion.div {...reveal} className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]"><div className="font-mono text-xs uppercase text-background/55"><p>{portfolio.personal.location}</p><p className="mt-3">{portfolio.personal.experience}</p><p className="mt-3 text-primary">{portfolio.personal.availability}</p></div><div><h2 className="max-w-5xl text-4xl font-medium leading-tight md:text-6xl">Scalable systems and intelligent automation, built around <span className="text-background/55">practical engineering problems.</span></h2><div className="mt-9 grid gap-6 text-background/65 sm:grid-cols-2"><p>My work spans LLM-powered extraction, distributed processing, real-time internal tools, and high-performance web delivery.</p><p>I enjoy learning tools when they help solve meaningful problems, especially where software engineering meets scale, data, and intelligent automation.</p></div></div></motion.div></div></section>;
+}
+
+function Credentials() {
+  return <section className="section-pad"><div className="content-wrap"><div className="grid gap-16 lg:grid-cols-2"><div><SectionLabel number="06">Education</SectionLabel>{portfolio.education.map((item, index) => <div key={`${item.school}-${item.period}`} className="border-t border-border py-5 first:border-t-0 first:pt-0"><h3 className={index === 0 ? "text-2xl font-medium" : "text-lg font-medium"}>{item.school}</h3><p className="mt-2 text-muted-foreground">{item.degree}</p><p className="mt-2 font-mono text-xs">{item.period}</p></div>)}</div><div><SectionLabel number="07">Certification</SectionLabel><h3 className="text-2xl font-medium">{portfolio.certification.name}</h3><div className="mt-14 border-t border-border pt-8"><span className="font-mono text-xs text-primary">GITHUB</span><GitHubStats /></div></div></div></div></section>;
 }
 
 function GitHubStats() {
   const [stats, setStats] = useState<{ repos: number; followers: number } | null>(null);
   useEffect(() => { fetch("https://api.github.com/users/shubhamrawat090").then((response) => response.ok ? response.json() : Promise.reject()).then((data: { public_repos: number; followers: number }) => setStats({ repos: data.public_repos, followers: data.followers })).catch(() => setStats(null)); }, []);
-  return <section className="section-pad"><div className="content-wrap"><SectionLabel number="05">Beyond the day job</SectionLabel><div className="grid gap-px bg-border md:grid-cols-3"><a href={portfolio.social.github} target="_blank" rel="noreferrer" className="metric-block" data-cursor="link"><Github /><span className="text-4xl font-medium">{stats ? stats.repos : "GitHub"}</span><span>{stats ? "Public repositories" : "View public profile"}</span></a><div className="metric-block"><span className="font-mono text-xs text-primary">OPEN SOURCE</span><span className="text-4xl font-medium">7 PRs</span><span>Hacktoberfest contributions</span></div><div className="metric-block"><span className="font-mono text-xs text-primary">COMMUNITY</span><span className="text-4xl font-medium">Stylelint</span><span>VSCode extension issue resolved</span></div></div><div className="mt-20 grid gap-10 lg:grid-cols-2"><div><SectionLabel number="06">Education</SectionLabel><h3 className="text-2xl font-medium">{portfolio.education.degree}</h3><p className="mt-2 text-muted-foreground">{portfolio.education.school}</p><p className="mt-6 font-mono text-xs">{portfolio.education.period} · {portfolio.education.result} · {portfolio.education.location}</p></div><div><SectionLabel number="07">Certification</SectionLabel><a href={portfolio.certification.url} target="_blank" rel="noreferrer" className="group block" data-cursor="link"><h3 className="flex items-start justify-between gap-4 text-2xl font-medium">{portfolio.certification.name}<ArrowUpRight className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></h3><p className="mt-2 text-muted-foreground">{portfolio.certification.issuer}</p></a></div></div></div></section>;
+  return <a href={portfolio.social.github} target="_blank" rel="noreferrer" className="mt-5 flex items-end justify-between gap-5" data-cursor="open"><div><p className="text-3xl font-medium">{stats ? `${stats.repos} public repositories` : "View GitHub profile"}</p>{stats && <p className="mt-2 text-muted-foreground">{stats.followers} followers</p>}</div><ArrowUpRight /></a>;
 }
 
 function Contact() {
-  return <section id="contact" className="section-pad border-t border-border"><div className="content-wrap"><SectionLabel number="08">Contact</SectionLabel><motion.div {...reveal}><p className="font-mono text-xs uppercase text-muted-foreground">Have a role, product, or problem worth solving?</p><h2 className="mt-7 max-w-5xl text-[clamp(3.2rem,8vw,8rem)] font-medium leading-[0.92]">Let’s build something that <span className="text-muted-foreground">holds up.</span></h2><div className="mt-12 flex flex-wrap gap-3"><Button asChild size="lg"><a href={`mailto:${portfolio.personal.email}`} data-cursor="link"><Mail /> Email me</a></Button><Button asChild size="lg" variant="outline"><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" data-cursor="link"><Linkedin /> LinkedIn</a></Button><Button asChild size="lg" variant="outline"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="link"><Github /> GitHub</a></Button></div></motion.div></div></section>;
+  return <section id="contact" className="section-pad border-t border-border"><div className="content-wrap"><SectionLabel number="08">Contact</SectionLabel><motion.div {...reveal}><span className="font-mono text-xs uppercase text-primary">{portfolio.personal.availability}</span><h2 className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.94]">Let’s solve something <span className="text-muted-foreground">worth scaling.</span></h2><div className="mt-10 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4"><a href={`mailto:${portfolio.personal.email}`} className="contact-link"><Mail /><span>Email</span><strong>{portfolio.personal.email}</strong></a><a href={`tel:${portfolio.personal.phone}`} className="contact-link"><Phone /><span>Phone</span><strong>{portfolio.personal.phoneDisplay}</strong></a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><Linkedin /><span>LinkedIn</span><strong>shubhamrawat090</strong></a><Link to="/resume" className="contact-link"><Download /><span>Resume</span><strong>View or download</strong></Link></div></motion.div></div></section>;
 }
 
 function Footer() {
-  return <footer className="border-t border-border px-5 py-7 md:px-10"><div className="mx-auto flex max-w-[1440px] flex-col gap-4 font-mono text-[10px] uppercase text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><span>© 2026 {portfolio.personal.name}</span><span>Built with React + TypeScript</span><button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex items-center gap-2 text-left hover:text-foreground">Back to top <ArrowDown className="rotate-180" /></button></div></footer>;
+  const links = [["Email", `mailto:${portfolio.personal.email}`], ["LinkedIn", portfolio.social.linkedin], ["GitHub", portfolio.social.github], ["LeetCode", portfolio.social.leetcode], ["X", portfolio.social.twitter], ["Website", portfolio.social.website]] as const;
+  return <footer className="border-t border-border px-5 py-8 pb-24 md:px-10 md:pb-8"><div className="mx-auto flex max-w-[1440px] flex-col gap-6 font-mono text-[10px] uppercase text-muted-foreground lg:flex-row lg:items-center lg:justify-between"><div><span className="text-foreground">{portfolio.personal.name}</span><span className="ml-3">© 2026</span></div><div className="flex flex-wrap gap-x-5 gap-y-3">{links.map(([label, href]) => <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>{label}</a>)}<Link to="/resume">Resume</Link><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-foreground">Back to top ↑</button></div></div></footer>;
 }
 
-export function PortfolioHome() { return <><Loader /><main><Hero /><About /><Skills /><Experience /><Projects /><GitHubStats /><Contact /></main><Footer /></>; }
+export function ProjectVisual() {
+  return <div className="project-visual relative aspect-[16/10] overflow-hidden border border-border bg-background"><div className="absolute left-[8%] top-[14%] w-[84%] border border-border bg-background p-3 shadow-2xl"><div className="mb-4 flex gap-1.5"><i /><i /><i /></div><div className="grid grid-cols-[0.45fr_1fr] gap-3"><div className="space-y-2"><b className="block h-2 w-3/4 bg-muted-foreground/30"/><b className="block h-2 w-1/2 bg-muted-foreground/20"/><b className="block h-20 bg-primary/15"/></div><div className="flex items-end gap-1 border-l border-border p-3">{[38,70,48,90,58,82,44,68].map((height, index) => <span key={index} className="flex-1 bg-primary/70" style={{ height: `${height}%` }} />)}</div></div><div className="mt-3 flex items-center justify-between border-t border-border pt-3 font-mono text-[8px] text-muted-foreground"><span>TOKEN BUCKET</span><span>LRU / O(1)</span></div></div></div>;
+}
 
-export { ProjectVisual };
+export function PortfolioHome() { return <><Loader /><main><Hero /><Impact /><Experience /><Projects /><Skills /><About /><Credentials /><Contact /></main><Footer /></>; }
