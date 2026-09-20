@@ -83,7 +83,7 @@ function FeaturedProject({ project, index }: { project: (typeof portfolio.projec
   return <motion.article {...reveal} className="grid items-center gap-8 border-t border-border pt-10 lg:grid-cols-[0.95fr_1.05fr]">
     <Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View details for ${project.name}`} className={flip ? "lg:order-2" : ""}><ProjectVisual kind={project.visual} /></Link>
     <div className={flip ? "lg:order-1" : ""}>
-      <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase text-muted-foreground"><span className="text-primary">0{index + 1}</span><span>{project.date}</span></div>
+      <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase text-muted-foreground"><span className="text-primary">0{index + 1}</span>{project.date ? <span>{project.date}</span> : null}</div>
       <h3 className="mt-3 text-3xl font-medium leading-tight md:text-5xl">{project.name}</h3>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">{project.description}</p>
       <p className="mt-4 border-l-2 border-primary pl-4 text-sm leading-relaxed">{project.engineeringDetail}</p>
@@ -95,7 +95,7 @@ function FeaturedProject({ project, index }: { project: (typeof portfolio.projec
 
 function AdditionalProject({ project }: { project: (typeof portfolio.projects)[number] }) {
   return <article className="border border-border bg-background/60 p-6 transition-colors duration-200 hover:border-primary/60">
-    <div className="flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase text-muted-foreground"><span>{project.date}</span></div>
+    {project.date ? <p className="font-mono text-[10px] uppercase text-muted-foreground">{project.date}</p> : null}
     <h4 className="mt-2 text-xl font-medium">{project.name}</h4>
     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
     <p className="mt-3 text-xs leading-relaxed text-foreground/80">{project.engineeringDetail}</p>

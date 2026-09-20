@@ -14,7 +14,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </Link>
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <span className="font-mono text-xs text-primary">{project.featured ? "FEATURED PROJECT" : "PROJECT"} / {project.date}</span>
+            <span className="font-mono text-xs text-primary">{project.featured ? "FEATURED PROJECT" : "PROJECT"}{project.date ? ` / ${project.date}` : ""}</span>
             <h1 className="mt-5 text-4xl font-medium leading-[0.98] md:text-6xl">{project.name}</h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{project.description}</p>
             <p className="mt-5 border-l-2 border-primary pl-4 leading-relaxed">{project.engineeringDetail}</p>
