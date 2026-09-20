@@ -17,7 +17,7 @@ export const portfolio = {
     twitter: "https://x.com/6rud9e",
     website: "https://shubhamrawat.com",
   },
-  core: ["React", "Next.js", "TypeScript", "Node.js", "AWS", "LLM systems"],
+  core: ["React", "Next.js", "TypeScript", "Node.js", "Java", "Spring Boot"],
   focus: ["Backend-heavy systems", "LLM-powered extraction", "Async processing", "Performance optimization", "Scalable web applications"],
   impact: [
     { value: "55K–60K", label: "jobs processed / day", context: "Scaled from 20–30K jobs in two days" },
