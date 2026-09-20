@@ -225,7 +225,7 @@ export const portfolio = {
     {
       slug: "trie-visualizer",
       name: "Interactive Trie Visualizer",
-      date: "Not specified",
+      date: "",
       featured: true,
       visual: "tree",
       description: "An interactive visualizer for Trie / Prefix Tree operations, including word insertion and prefix search, with step-by-step traversal animation.",
@@ -355,7 +355,7 @@ export const portfolio = {
     {
       slug: "topological-sort-visualizer",
       name: "Topological Sort Visualizer",
-      date: "Not specified",
+      date: "",
       featured: false,
       visual: "graph",
       description: "An interactive visualizer for Topological Sort using BFS / Kahn's Algorithm with dynamic graph creation and step-by-step node processing.",
@@ -377,7 +377,7 @@ export const portfolio = {
     {
       slug: "connect-four",
       name: "Connect 4",
-      date: "Not specified",
+      date: "",
       featured: false,
       visual: "board",
       description: "A browser-based Connect 4 game built from scratch with grid-based game logic, gravity, win detection, animations, and responsive UI.",
@@ -399,7 +399,7 @@ export const portfolio = {
     {
       slug: "huck-dunter",
       name: "Huck Dunter",
-      date: "Not specified",
+      date: "",
       featured: false,
       visual: "board",
       description: "A browser-based Duck Hunter-style game built with vanilla JavaScript, featuring moving targets, scoring, and a countdown timer.",
