@@ -58,7 +58,7 @@ function Impact() {
 }
 
 function ExperienceItem({ item, index, defaultOpen }: { item: (typeof portfolio.experience)[number]["work"][number]; index: number; defaultOpen: boolean }) {
-  return <details className="experience-item group" open={defaultOpen}><summary><span className="font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.impact}</strong><small>{item.title}</small></span><span aria-hidden="true" className="ml-auto text-xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary><div className="experience-detail"><p>{item.detail}</p><div>{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div></details>;
+  return <details className="experience-item group" open={defaultOpen}><summary><span className="font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.impact}</strong><small>{item.title}</small></span><span aria-hidden="true" className="ml-auto">+</span></summary><div className="experience-detail"><p>{item.detail}</p><div>{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div></details>;
 }
 
 function Experience() {
@@ -104,9 +104,22 @@ function AdditionalProject({ project }: { project: (typeof portfolio.projects)[n
   </article>;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function projectRecency(project: (typeof portfolio.projects)[number]) {
+  const match = /([A-Za-z]{3,})\s+(\d{4})/.exec(project.date);
+  const month = match?.[1];
+  const year = match?.[2];
+  if (!month || !year) return -1;
+  const monthIndex = MONTHS.findIndex((entry) => month.startsWith(entry));
+  return monthIndex < 0 ? -1 : Number(year) * 12 + monthIndex;
+}
+function byNewestFirst(a: (typeof portfolio.projects)[number], b: (typeof portfolio.projects)[number]) {
+  return projectRecency(b) - projectRecency(a);
+}
+
 function Projects() {
-  const featured = portfolio.projects.filter((item) => item.featured);
-  const additional = portfolio.projects.filter((item) => !item.featured);
+  const featured = portfolio.projects.filter((item) => item.featured).sort(byNewestFirst);
+  const additional = portfolio.projects.filter((item) => !item.featured).sort(byNewestFirst);
   const [showAll, setShowAll] = useState(false);
   const visible = showAll ? additional : additional.slice(0, 4);
   return <section id="projects" className="section-pad bg-secondary/35"><div className="content-wrap">
