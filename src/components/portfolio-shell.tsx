@@ -41,7 +41,7 @@ function CustomCursor() {
     const move = (event: MouseEvent) => setPosition({ x: event.clientX, y: event.clientY });
     const over = (event: MouseEvent) => {
       const target = (event.target as HTMLElement).closest<HTMLElement>("[data-cursor]");
-      setLabel(target?.dataset.cursor === "view" ? "VIEW" : target ? "↗" : "");
+      setLabel(target?.dataset["cursor"] === "view" ? "VIEW" : target ? "↗" : "");
     };
     window.addEventListener("mousemove", move);
     document.addEventListener("mouseover", over);

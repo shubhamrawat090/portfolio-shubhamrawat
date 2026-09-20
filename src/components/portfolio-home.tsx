@@ -58,7 +58,7 @@ function About() {
 
 function Skills() {
   const skills = useMemo(() => ["TypeScript", "React", "Angular", "Node.js", "Next.js", "AWS SQS", "AWS S3", "WebSockets", "Firecrawl", "Docker", "MongoDB", "Tailwind CSS"], []);
-  const [active, setActive] = useState(skills[0]);
+  const [active, setActive] = useState<string>(skills[0] ?? "TypeScript");
   const onKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key)) return;
     event.preventDefault();
