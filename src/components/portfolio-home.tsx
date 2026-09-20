@@ -32,20 +32,20 @@ function Loader() {
 }
 
 function Hero() {
-  return <section id="home" className="relative overflow-hidden px-5 pb-14 pt-28 md:px-10 md:pb-16 md:pt-32">
+  return <section id="home" className="relative overflow-hidden px-5 pb-12 pt-24 md:px-10 md:pb-16 md:pt-32">
     <div aria-hidden="true" className="hero-grid absolute inset-0 opacity-40" />
     <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
       <div>
-        <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase text-muted-foreground"><span className="inline-flex items-center gap-2 text-foreground"><span className="size-2 rounded-full bg-primary" />{portfolio.personal.availability}</span><span>{portfolio.personal.location}</span></div>
-        <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-semibold leading-[0.88]">Shubham<br /><span className="text-muted-foreground">Rawat.</span></h1>
-        <p className="mt-7 text-xl font-medium md:text-2xl">{portfolio.personal.title}</p>
+        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase text-muted-foreground md:mb-6 md:text-[11px]"><span className="inline-flex items-center gap-2 text-foreground"><span className="size-2 rounded-full bg-primary" />{portfolio.personal.availability}</span><span>{portfolio.personal.location}</span></div>
+        <h1 className="text-[clamp(3.1rem,8vw,7.5rem)] font-semibold leading-[0.88]">Shubham<br /><span className="text-muted-foreground">Rawat.</span></h1>
+        <p className="mt-5 text-xl font-medium md:mt-7 md:text-2xl">{portfolio.personal.title}</p>
         <p className="mt-2 font-mono text-sm text-primary">{portfolio.personal.experience}</p>
       </div>
       <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-        <p className="max-w-xl text-lg leading-relaxed md:text-xl">{portfolio.personal.statement}</p>
-        <div className="mt-6 flex flex-wrap gap-2">{portfolio.focus.map((item) => <span key={item} className="border border-border bg-background/70 px-2.5 py-1.5 font-mono text-[10px] uppercase text-muted-foreground">{item}</span>)}</div>
-        <div className="mt-7 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/resume" data-cursor="link">View resume <ArrowUpRight /></Link></Button><Button asChild size="lg" variant="outline"><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open">GitHub ↗</a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" data-cursor="open">LinkedIn ↗</a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" data-cursor="open">LeetCode ↗</a></div>
+        <p className="max-w-xl text-base leading-relaxed md:text-xl">{portfolio.personal.statement}</p>
+        <div className="mt-4 flex flex-wrap gap-2 md:mt-6">{portfolio.focus.map((item) => <span key={item} className="border border-border bg-background/70 px-2 py-1 font-mono text-[9px] uppercase text-muted-foreground md:px-2.5 md:py-1.5 md:text-[10px]">{item}</span>)}</div>
+        <div className="mt-5 flex flex-wrap gap-3 md:mt-7"><Button asChild><Link to="/resume" data-cursor="link">View resume <ArrowUpRight /></Link></Button><Button asChild variant="outline"><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground md:mt-6"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open">GitHub ↗</a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" data-cursor="open">LinkedIn ↗</a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" data-cursor="open">LeetCode ↗</a></div>
       </div>
     </div>
     <div className="relative mx-auto mt-12 grid max-w-[1440px] grid-cols-2 border border-border bg-background/70 backdrop-blur-sm md:grid-cols-4">{portfolio.core.slice(0, 4).map((item, index) => <div key={item} className="border-border p-4 font-mono text-xs uppercase even:border-l md:border-l md:first:border-l-0"><span className="mr-3 text-primary">0{index + 1}</span>{item}</div>)}</div>

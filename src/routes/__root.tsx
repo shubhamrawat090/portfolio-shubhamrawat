@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -117,7 +118,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <PortfolioShell><Outlet /></PortfolioShell>
+      <MotionConfig reducedMotion="user"><PortfolioShell><Outlet /></PortfolioShell></MotionConfig>
     </QueryClientProvider>
   );
 }
