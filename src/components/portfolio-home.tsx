@@ -48,7 +48,7 @@ function Hero() {
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground md:mt-6"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open">GitHub ↗</a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" data-cursor="open">LinkedIn ↗</a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" data-cursor="open">LeetCode ↗</a></div>
       </div>
     </div>
-    <div className="relative mx-auto mt-12 grid max-w-[1440px] grid-cols-2 border border-border bg-background/70 backdrop-blur-sm md:grid-cols-4">{portfolio.core.slice(0, 4).map((item, index) => <div key={item} className="border-border p-4 font-mono text-xs uppercase even:border-l md:border-l md:first:border-l-0"><span className="mr-3 text-primary">0{index + 1}</span>{item}</div>)}</div>
+    <div className="relative mx-auto mt-12 grid max-w-[1440px] grid-cols-2 gap-px border border-border bg-border md:grid-cols-3 lg:grid-cols-6">{portfolio.core.slice(0, 6).map((item, index) => <div key={item} className="bg-background p-4 font-mono text-xs uppercase"><span className="mr-3 text-primary">0{index + 1}</span>{item}</div>)}</div>
   </section>;
 }
 
