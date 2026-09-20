@@ -104,9 +104,20 @@ function AdditionalProject({ project }: { project: (typeof portfolio.projects)[n
   </article>;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function projectRecency(project: (typeof portfolio.projects)[number]) {
+  const match = project.date.match(/([A-Za-z]{3,})\s+(\d{4})/);
+  if (!match) return -1;
+  const monthIndex = MONTHS.findIndex((month) => match[1].startsWith(month));
+  return monthIndex < 0 ? -1 : Number(match[2]) * 12 + monthIndex;
+}
+function byNewestFirst(a: (typeof portfolio.projects)[number], b: (typeof portfolio.projects)[number]) {
+  return projectRecency(b) - projectRecency(a);
+}
+
 function Projects() {
-  const featured = portfolio.projects.filter((item) => item.featured);
-  const additional = portfolio.projects.filter((item) => !item.featured);
+  const featured = portfolio.projects.filter((item) => item.featured).sort(byNewestFirst);
+  const additional = portfolio.projects.filter((item) => !item.featured).sort(byNewestFirst);
   const [showAll, setShowAll] = useState(false);
   const visible = showAll ? additional : additional.slice(0, 4);
   return <section id="projects" className="section-pad bg-secondary/35"><div className="content-wrap">

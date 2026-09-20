@@ -177,10 +177,17 @@
 .impact-card > span { margin-top: 0.75rem; }
 .impact-card p { margin-top: auto; max-width: 15rem; padding-top: 2rem; font-family: var(--font-mono); font-size: 0.65rem; line-height: 1.5; color: color-mix(in oklab, var(--background) 55%, transparent); text-transform: uppercase; }
 .experience-item { border-top: 1px solid var(--border); background: var(--background); }
-.experience-item summary { display: flex; min-height: 8rem; cursor: pointer; list-style: none; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
+.experience-item summary { display: flex; min-height: 8rem; cursor: pointer; list-style: none; align-items: flex-start; gap: 1rem; padding: 1.5rem; transition: background-color 200ms ease; }
 .experience-item summary::-webkit-details-marker { display: none; }
-.experience-item summary strong { display: block; max-width: 28rem; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
-.experience-item summary small { display: block; margin-top: 0.55rem; font-size: 0.8rem; color: var(--muted-foreground); }
+.experience-item summary strong { display: block; max-width: 28rem; font-size: 1.25rem; font-weight: 500; line-height: 1.25; transition: color 200ms ease, transform 200ms ease; }
+.experience-item summary small { display: block; margin-top: 0.55rem; font-size: 0.8rem; color: var(--muted-foreground); transition: color 200ms ease; }
+.experience-item summary > span:last-child { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; margin-top: 0.15rem; border: 1px solid var(--border); border-radius: 9999px; font-size: 1rem; line-height: 1; color: var(--muted-foreground); transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease, transform 200ms ease; }
+.experience-item summary > span:first-child { padding-top: 0.45rem; }
+.experience-item summary:hover { background: color-mix(in oklab, var(--muted) 45%, transparent); }
+.experience-item summary:hover strong { color: var(--foreground); transform: translateX(3px); }
+.experience-item summary:hover small { color: var(--foreground); }
+.experience-item summary:hover > span:last-child { border-color: var(--primary); color: var(--primary); background: color-mix(in oklab, var(--primary) 12%, transparent); }
+.experience-item[open] summary > span:last-child { transform: rotate(45deg); border-color: var(--primary); color: var(--primary); }
 .experience-detail { padding: 0 1.5rem 1.5rem 3.4rem; }
 .experience-detail p { max-width: 40rem; font-size: 0.9rem; line-height: 1.65; color: var(--muted-foreground); }
 .experience-detail div { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
