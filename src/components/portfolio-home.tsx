@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
 import { ProjectPreview } from "@/components/project-preview";
-import resumeAsset from "@/assets/shubham-resume-2026.pdf.asset.json";
+const RESUME_DRIVE_DOWNLOAD =
+  "https://drive.google.com/uc?export=download&id=10iwO9cF1RBOQDaQKkQ-V8SEncJxTpQCG";
 
 const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.4 } };
 
@@ -66,7 +67,7 @@ function Experience() {
 }
 
 function RecruiterCta() {
-  return <div className="mt-20 flex flex-col gap-6 border-y border-border py-8 md:flex-row md:items-center md:justify-between"><div><span className="font-mono text-xs uppercase text-primary">Available for opportunities</span><p className="mt-2 text-2xl font-medium">Want the complete resume or a direct conversation?</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href={resumeAsset.url} download="Shubham_Rawat_Resume_2026.pdf"><Download /> Download resume</a></Button><Button asChild><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div></div>;
+  return <div className="mt-20 flex flex-col gap-6 border-y border-border py-8 md:flex-row md:items-center md:justify-between"><div><span className="font-mono text-xs uppercase text-primary">Available for opportunities</span><p className="mt-2 text-2xl font-medium">Want the complete resume or a direct conversation?</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href={RESUME_DRIVE_DOWNLOAD} target="_blank" rel="noreferrer"><Download /> Download resume</a></Button><Button asChild><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div></div>;
 }
 
 function ProjectLinks({ project, size }: { project: (typeof portfolio.projects)[number]; size?: "sm" }) {
