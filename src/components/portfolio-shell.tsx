@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
+import { syncThemeFavicon } from "@/lib/theme-favicon";
 
 const nav = [
   ["Work", "experience"],
@@ -14,11 +15,16 @@ const nav = [
 
 function ThemeToggle() {
   const [dark, setDark] = useState(true);
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  useEffect(() => {
+    const isDark = document.documentElement.classList.contains("dark");
+    setDark(isDark);
+    syncThemeFavicon(isDark);
+  }, []);
   const toggle = () => {
     const next = !dark;
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
+    syncThemeFavicon(next);
     setDark(next);
   };
   return <Button variant="ghost" size="icon" onClick={toggle} aria-label={`Switch to ${dark ? "light" : "dark"} theme`} data-cursor="link">{dark ? <Sun /> : <Moon />}</Button>;
