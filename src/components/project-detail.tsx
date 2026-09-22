@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ProjectVisual } from "@/components/project-visual";
+import { ProjectPreview } from "@/components/project-preview";
 import type { Project } from "@/data/portfolio";
 
 export function ProjectDetail({ project }: { project: Project }) {
@@ -24,7 +24,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               {links.linkedin && <Button asChild size="lg" variant="ghost"><a href={links.linkedin} target="_blank" rel="noreferrer" data-cursor="open"><Linkedin /> LinkedIn</a></Button>}
             </div>
           </div>
-          <ProjectVisual kind={project.visual} />
+          <ProjectPreview slug={project.slug} kind={project.visual} alt={`Preview of ${project.name}`} />
         </div>
         <div className="mt-20 grid gap-12 border-t border-border pt-12 lg:grid-cols-[0.4fr_0.6fr]">
           <div>

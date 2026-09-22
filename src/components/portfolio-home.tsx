@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
-import { ProjectVisual } from "@/components/project-visual";
+import { ProjectPreview } from "@/components/project-preview";
 import resumeAsset from "@/assets/shubham-resume-2026.pdf.asset.json";
 
 const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.4 } };
@@ -81,7 +81,7 @@ function ProjectLinks({ project, size }: { project: (typeof portfolio.projects)[
 function FeaturedProject({ project, index }: { project: (typeof portfolio.projects)[number]; index: number }) {
   const flip = index % 2 === 1;
   return <motion.article {...reveal} className="grid items-center gap-8 border-t border-border pt-10 lg:grid-cols-[0.95fr_1.05fr]">
-    <Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View details for ${project.name}`} className={flip ? "lg:order-2" : ""}><ProjectVisual kind={project.visual} /></Link>
+    <Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View details for ${project.name}`} className={flip ? "lg:order-2" : ""}><ProjectPreview slug={project.slug} kind={project.visual} alt={`Preview of ${project.name}`} /></Link>
     <div className={flip ? "lg:order-1" : ""}>
       <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase text-muted-foreground"><span className="text-primary">0{index + 1}</span>{project.date ? <span>{project.date}</span> : null}</div>
       <h3 className="mt-3 text-3xl font-medium leading-tight md:text-5xl">{project.name}</h3>
