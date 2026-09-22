@@ -7,8 +7,8 @@ Static WebP screenshots for project cards and detail pages. If a file is missing
 | Setting | Recommendation |
 |--------|------------------|
 | Format | **WebP** |
-| Aspect ratio | **16∶10** (matches the preview frame) |
-| Size | **1280×800** (or **960×600**) |
+| Aspect ratio | Any (preview **scales to fit** inside the 16∶10 frame; nothing is cropped) |
+| Size | **1280×800** or your site’s natural size |
 | Quality | ~80–85 |
 | Target file size | ~40–120 KB |
 

@@ -1,11 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectPreview } from "@/components/project-preview";
 import type { Project } from "@/data/portfolio";
+import { getAdjacentProjects } from "@/lib/project-navigation";
+
+const navLinkClass =
+  "inline-flex max-w-full items-center gap-2 font-mono text-xs uppercase text-muted-foreground transition-colors hover:text-foreground";
 
 export function ProjectDetail({ project }: { project: Project }) {
   const links = project.links as { github?: string; live?: string; linkedin?: string };
+  const { previous, next } = getAdjacentProjects(project.slug);
   return (
     <main className="px-5 pb-24 pt-28 md:px-10">
       <div className="content-wrap">
@@ -40,6 +45,39 @@ export function ProjectDetail({ project }: { project: Project }) {
             </ul>
           </div>
         </div>
+        {(previous || next) && (
+          <nav
+            className="mt-16 flex flex-col gap-4 border-t border-border pt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+            aria-label="Project navigation"
+          >
+            {previous ? (
+              <Link
+                to="/projects/$projectId"
+                params={{ projectId: previous.slug }}
+                className={navLinkClass}
+                data-cursor="link"
+                title={previous.name}
+              >
+                <ArrowLeft className="size-4 shrink-0" />
+                <span className="truncate">{previous.name}</span>
+              </Link>
+            ) : (
+              <span className="hidden sm:block sm:min-w-0 sm:flex-1" aria-hidden="true" />
+            )}
+            {next ? (
+              <Link
+                to="/projects/$projectId"
+                params={{ projectId: next.slug }}
+                className={`${navLinkClass} sm:ml-auto sm:justify-end sm:text-right`}
+                data-cursor="link"
+                title={next.name}
+              >
+                <span className="truncate">{next.name}</span>
+                <ArrowRight className="size-4 shrink-0" />
+              </Link>
+            ) : null}
+          </nav>
+        )}
       </div>
     </main>
   );

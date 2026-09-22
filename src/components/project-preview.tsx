@@ -44,7 +44,7 @@ export function ProjectPreview({ slug, kind, alt }: ProjectPreviewProps) {
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="size-full object-cover object-top"
+        className="size-full object-contain object-center"
       />
     </div>
   );
