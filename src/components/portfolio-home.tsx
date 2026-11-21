@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Code2, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Download, Mail, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
 import { ProjectPreview } from "@/components/project-preview";
+import { GithubIcon, LinkedinIcon } from "./ui/icons";
 const RESUME_DRIVE_DOWNLOAD =
   "https://drive.google.com/uc?export=download&id=10iwO9cF1RBOQDaQKkQ-V8SEncJxTpQCG";
 
@@ -47,7 +48,41 @@ function Hero() {
         <p className="max-w-xl text-base leading-relaxed md:text-xl">{portfolio.personal.statement}</p>
         <div className="mt-4 flex flex-wrap gap-2 md:mt-6">{portfolio.focus.map((item) => <span key={item} className="border border-border bg-background/70 px-2 py-1 font-mono text-[9px] uppercase text-muted-foreground md:px-2.5 md:py-1.5 md:text-[10px]">{item}</span>)}</div>
         <div className="mt-5 flex flex-wrap gap-3 md:mt-7"><Button asChild><Link to="/resume" data-cursor="link">View resume <ArrowUpRight /></Link></Button><Button asChild variant="outline"><a href={`mailto:${portfolio.personal.email}`}><Mail /> Contact me</a></Button></div>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground md:mt-6"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open">GitHub ↗</a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" data-cursor="open">LinkedIn ↗</a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" data-cursor="open">LeetCode ↗</a></div>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground md:mt-6">
+          <a
+            href={portfolio.social.github}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="open"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+          >
+            <GithubIcon className="size-3.5" />
+            GitHub ↗
+          </a>
+
+          <a
+            href={portfolio.social.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="open"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+          >
+            <LinkedinIcon className="size-3.5" />
+            LinkedIn ↗
+          </a>
+
+          <a
+            href={portfolio.social.leetcode}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="open"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+          >
+            <Code2 className="size-3.5" />
+            LeetCode ↗
+          </a>
+        </div>
+
       </div>
     </div>
     <div className="relative mx-auto mt-12 grid max-w-[1440px] grid-cols-2 gap-px border border-border bg-border md:grid-cols-3 lg:grid-cols-6">{portfolio.core.slice(0, 6).map((item, index) => <div key={item} className="bg-background p-4 font-mono text-xs uppercase"><span className="mr-3 text-primary">0{index + 1}</span>{item}</div>)}</div>
@@ -74,7 +109,7 @@ function ProjectLinks({ project, size }: { project: (typeof portfolio.projects)[
   const links = project.links as { github?: string; live?: string; linkedin?: string };
   return <div className={`flex flex-wrap gap-2 ${size === "sm" ? "mt-5" : "mt-7"}`}>
     <Button asChild size={size === "sm" ? "sm" : "default"}><Link to="/projects/$projectId" params={{ projectId: project.slug }} data-cursor="view" aria-label={`View details for ${project.name}`}>View details <ArrowRight /></Link></Button>
-    {links.github && <Button asChild size={size === "sm" ? "sm" : "default"} variant="outline"><a href={links.github} target="_blank" rel="noreferrer" data-cursor="open" aria-label={`${project.name} source code on GitHub`}><Github /> GitHub</a></Button>}
+    {links.github && <Button asChild size={size === "sm" ? "sm" : "default"} variant="outline"><a href={links.github} target="_blank" rel="noreferrer" data-cursor="open" aria-label={`${project.name} source code on GitHub`}><GithubIcon /> GitHub</a></Button>}
     {links.live && <Button asChild size={size === "sm" ? "sm" : "default"} variant="ghost"><a href={links.live} target="_blank" rel="noreferrer" data-cursor="open" aria-label={`${project.name} live demo`}>Live demo <ArrowUpRight /></a></Button>}
   </div>;
 }
@@ -132,7 +167,7 @@ function Projects() {
     {additional.length > 4 && <div className="mt-8"><Button variant="outline" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll}>{showAll ? "Show fewer projects" : `View all projects (${additional.length})`}</Button></div>}
     <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
       <p className="text-xl font-medium">Want to see more?</p>
-      <Button asChild variant="outline"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open"><Github /> View GitHub</a></Button>
+      <Button asChild variant="outline"><a href={portfolio.social.github} target="_blank" rel="noreferrer" data-cursor="open"><GithubIcon /> View GitHub</a></Button>
     </div>
   </div></section>;
 }
@@ -158,7 +193,7 @@ function GitHubStats() {
 }
 
 function Contact() {
-  return <section id="contact" className="section-pad border-t border-border"><div className="content-wrap"><SectionLabel number="08">Contact</SectionLabel><motion.div {...reveal}><span className="font-mono text-xs uppercase text-primary">{portfolio.personal.availability}</span><h2 className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.94]">Let’s solve something <span className="text-muted-foreground">worth scaling.</span></h2><div className="mt-10 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4"><a href={`mailto:${portfolio.personal.email}`} className="contact-link"><Mail /><span>Email</span><strong>{portfolio.personal.email}</strong></a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><Code2 /><span>LeetCode</span><strong>6rud9e</strong></a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><Linkedin /><span>LinkedIn</span><strong>shubhamrawat090</strong></a><Link to="/resume" className="contact-link"><Download /><span>Resume</span><strong>View or download</strong></Link></div></motion.div></div></section>;
+  return <section id="contact" className="section-pad border-t border-border"><div className="content-wrap"><SectionLabel number="08">Contact</SectionLabel><motion.div {...reveal}><span className="font-mono text-xs uppercase text-primary">{portfolio.personal.availability}</span><h2 className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.94]">Let’s solve something <span className="text-muted-foreground">worth scaling.</span></h2><div className="mt-10 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4"><a href={`mailto:${portfolio.personal.email}`} className="contact-link"><Mail /><span>Email</span><strong>{portfolio.personal.email}</strong></a><a href={portfolio.social.leetcode} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><Code2 /><span>LeetCode</span><strong>6rud9e</strong></a><a href={portfolio.social.linkedin} target="_blank" rel="noreferrer" className="contact-link" data-cursor="open"><LinkedinIcon /><span>LinkedIn</span><strong>shubhamrawat090</strong></a><Link to="/resume" className="contact-link"><Download /><span>Resume</span><strong>View or download</strong></Link></div></motion.div></div></section>;
 }
 
 function Footer() {

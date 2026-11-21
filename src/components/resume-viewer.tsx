@@ -3,12 +3,14 @@ import { ArrowLeft, Download, ExternalLink, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { portfolio } from "@/data/portfolio";
 
+const RESUME_ID = "1MkNie0lvneiZdIFZbL-mQy5NoF8db9fZ";
+
 const RESUME_DRIVE_VIEW =
-  "https://drive.google.com/file/d/10iwO9cF1RBOQDaQKkQ-V8SEncJxTpQCG/view?usp=sharing";
+  `https://drive.google.com/file/d/${RESUME_ID}/view?usp=sharing`;
 const RESUME_DRIVE_PREVIEW =
-  "https://drive.google.com/file/d/10iwO9cF1RBOQDaQKkQ-V8SEncJxTpQCG/preview";
+  `https://drive.google.com/file/d/${RESUME_ID}/preview`;
 const RESUME_DRIVE_DOWNLOAD =
-  "https://drive.google.com/uc?export=download&id=10iwO9cF1RBOQDaQKkQ-V8SEncJxTpQCG";
+  `https://drive.google.com/uc?export=download&id=${RESUME_ID}`;
 
 export function ResumeViewer() {
   return (

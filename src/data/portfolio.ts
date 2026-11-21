@@ -4,7 +4,7 @@ export const portfolio = {
     shortName: "SR",
     title: "Full Stack Developer / Software Engineer",
     experience: "3+ years of experience",
-    location: "Greater Delhi Area",
+    location: "East Delhi, India",
     email: "shubhamrawat.ofc@gmail.com",
     availability: "Currently open to opportunities",
     statement:

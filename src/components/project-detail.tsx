@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectPreview } from "@/components/project-preview";
 import type { Project } from "@/data/portfolio";
 import { getAdjacentProjects } from "@/lib/project-navigation";
+import { GithubIcon, LinkedinIcon } from "./ui/icons";
 
 const navLinkClass =
   "inline-flex max-w-full items-center gap-2 font-mono text-xs uppercase text-muted-foreground transition-colors hover:text-foreground";
@@ -25,8 +26,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             <p className="mt-5 border-l-2 border-primary pl-4 leading-relaxed">{project.engineeringDetail}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {links.live && <Button asChild size="lg"><a href={links.live} target="_blank" rel="noreferrer" data-cursor="open">Live demo <ArrowUpRight /></a></Button>}
-              {links.github && <Button asChild size="lg" variant="outline"><a href={links.github} target="_blank" rel="noreferrer" data-cursor="open"><Github /> GitHub</a></Button>}
-              {links.linkedin && <Button asChild size="lg" variant="ghost"><a href={links.linkedin} target="_blank" rel="noreferrer" data-cursor="open"><Linkedin /> LinkedIn</a></Button>}
+              {links.github && <Button asChild size="lg" variant="outline"><a href={links.github} target="_blank" rel="noreferrer" data-cursor="open"><GithubIcon /> GitHub</a></Button>}
+              {links.linkedin && <Button asChild size="lg" variant="ghost"><a href={links.linkedin} target="_blank" rel="noreferrer" data-cursor="open"><LinkedinIcon /> LinkedIn</a></Button>}
             </div>
           </div>
           <ProjectPreview slug={project.slug} kind={project.visual} alt={`Preview of ${project.name}`} />
